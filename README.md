@@ -57,8 +57,65 @@ Startuplpc17xx.s, main.c (t), delay.c (t), systemlpc17xx.c (t), gpio.c (t)
 Delay.h, stdutils.h, gp
 
 ## PROGRAM
+#include<lpc17xx.h><br> 
+#include "gpio.h" <br>
+#define pin1 20<br>
+#define pin2 21<br>
+#define pin3 22<br>
+#define pin4 23<br>
+#define control LPC_GPIO1-<br>
+>FIOPIN<br>
+void cmotor1()<br>
+{<br>
+control |=(1<<pin1); control |=(1<<pin2); control &=~(1<<pin3); control &=~(1<<pin4);<br>
+<br>
+}<br>
+void cmotor2()<br>
+{<br>
+control &=~(1<<pin1); control |=(1<<pin2); control |=(1<<pin3); control &=~(1<<pin4);<br>
+
+}<br>
+void cmotor3()<br>
+{
+control &=~(1<<pin1); control &=~(1<<pin2); control |=(1<<pin3); control |=(1<<pin4);<br>
+ 
+}<br>
+
+void cmotor4()<br>
+{<br>
+control |=(1<<pin1); control &=~(1<<pin2); control &=~(1<<pin3); control |=(1<<pin4);<br>
+}<br>
+void delay_ms(unsigned int ms)<br>
+{<br>
+unsigned int i,j;<br>
+
+for(i=0;i<ms;i++) for(j=0;j<20000;j++);<br>
+}<br>
+int main()<br>
+{<br>
+SystemInit();<br>
+//Clock and PLL configuration LPC_PINCON->PINSEL3 = 0x000000;<br>
+LPC_GPIO1->FIODIR<br>
+=(1<<pin1)|(1<<pin2)|(1<<pin3)<br>
+| (1<<pin4); while(1)<br>
+{<br>
+cmotor1(); delay_ms(50); cmotor2();<br>
+
+delay_ms(50);<br>
+cmotor3();<br>
+<br>
+delay_ms(50);<br>
+cmotor4();<br>
+<br>
+delay_ms(50);<br>
+}<br>
+}<br>
 
 ## OUTPUT
+
+<img width="473" height="107" alt="image" src="https://github.com/user-attachments/assets/1b751dcd-18a0-4a41-b0f9-2cd0e3f0e66b" />
+
+<img width="427" height="222" alt="image" src="https://github.com/user-attachments/assets/83bbf620-d39e-47a3-8dc2-7b20f4d5c823" />
 
 ## RESULT: 
 Thus interfacing STEPPER MOTOR with ARM processor LPC1768 is verified.
